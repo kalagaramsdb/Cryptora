@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Payo Database
 
 SQL Server schema for Payo (`Payo`), kept as one file per object.
@@ -55,3 +56,6 @@ See `docs/conventions.md` for naming and script rules.
 
 Passwords, API keys, encryption passphrases, connection strings, real customer or KYC data,
 `.bak` / `.mdf` / `.ldf` files.
+=======
+# Payo
+>>>>>>> ff103c00376856917efdcc873af9966afc80a6a3
