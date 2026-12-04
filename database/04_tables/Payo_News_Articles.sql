@@ -1,0 +1,24 @@
+/****** Object:  Table [dbo].[Payo_News_Articles]    Script Date: 12/4/2026 11:30:25 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Payo_News_Articles](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Title] [nvarchar](500) NULL,
+	[Description] [nvarchar](max) NULL,
+	[Url] [nvarchar](1000) NOT NULL,
+	[Source] [nvarchar](200) NULL,
+	[PublishedAt] [datetime] NULL,
+	[FetchedAt] [datetime] NOT NULL,
+	[UrlToImage] [nvarchar](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+ CONSTRAINT [UQ_NewsArticles_Url] UNIQUE NONCLUSTERED 
+(
+	[Url] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO

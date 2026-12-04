@@ -1,0 +1,25 @@
+/****** Object:  Table [dbo].[Coins]    Script Date: 12/4/2026 11:30:25 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Coins](
+	[CoinId] [int] IDENTITY(1,1) NOT NULL,
+	[Symbol] [nvarchar](50) NOT NULL,
+	[FullSymbol] [nvarchar](50) NULL,
+	[Name] [nvarchar](200) NOT NULL,
+	[Image] [nvarchar](500) NULL,
+	[MarketCapRank] [int] NULL,
+	[IsActive] [bit] NOT NULL,
+	[CreatedAt] [datetime2](3) NOT NULL,
+	[UpdatedAt] [datetime2](3) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[CoinId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+ CONSTRAINT [UQ_Coins_Symbol] UNIQUE NONCLUSTERED 
+(
+	[Symbol] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
